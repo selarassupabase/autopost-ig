@@ -23,7 +23,7 @@ Pindahkan file Drive ke folder "Posted"
 ```
 
 ## Keputusan yang sudah ditetapkan
-- **Tanpa caption** (post gambar saja).
+- **Caption diketik saat approval** — approver tap tombol di Telegram → isi form (Caption + Approve/Reject) → submit. Caption boleh dikosongkan.
 - **Wajib approval** sebelum posting, lewat **Telegram**.
 - Trigger dari **Google Drive** (file baru di folder "Ready"); setelah sukses, file dipindah ke "Posted".
 - Hosting gambar pakai **Cloudinary** (link Drive langsung sering ditolak Instagram).
@@ -42,13 +42,22 @@ Pindahkan file Drive ke folder "Posted"
     Token `EAA...` (Facebook) **tidak dipakai** — akun tidak terhubung ke Facebook Page.
   - App boleh tetap **mode Development** (akun sendiri sudah jadi *Instagram Tester*). Langkah Webhook / Business Login / App Review **tidak diperlukan**.
 
+### ✅ Selesai (lanjutan)
+- **Cloudinary** — cloud name `y3tu8alq`, unsigned preset **`ig_autopost`** (folder `ig-posts`). Diuji upload → dapat `secure_url`.
+- **Bot Telegram** — `@selaraspost_bot`, chat ID `5770700075`. Diuji kirim foto + tombol Approve/Reject.
+- **Folder Drive** — Ready `139RBFRTRe4_00qLLVrdqQsNzf4rNBche`, Posted `1w1Hh58bf76MDW54tpzKnh9XYTvuqC_ek`.
+- **Workflow n8n dibangun** — "AutoPost IG — Drive → Approval → Instagram"
+  (ID `v0ljEcCCBg8oUCmn`): https://teamitselaras.app.n8n.cloud/workflow/v0ljEcCCBg8oUCmn
+  Dibuat via n8n MCP (SDK). Semua nilai spesifik sudah tertanam.
+
 ### ⏳ Belum dikerjakan
-- [ ] Daftar **Cloudinary** → catat **Cloud name** + buat **unsigned upload preset** (catat namanya).
-- [ ] Buat **bot Telegram** (@BotFather) → **bot token**; ambil **chat ID** (@userinfobot); kirim 1 pesan ke bot agar dia boleh membalas.
-- [ ] Buat folder Drive **"IG Posts - Ready"** dan **"Posted"**.
-- [ ] Hubungkan **Google Drive** (OAuth) di n8n saat membangun.
-- [ ] **Bangun workflow n8n** (Drive → Cloudinary → Telegram approval → IG post → pindah file).
-- [ ] **Regenerate token IG** yang baru, simpan hanya di n8n (token lama sempat tampil saat setup).
+- [ ] **Isi 3 kredensial di n8n** (baru, belum terpasang):
+  - Google Drive (OAuth2) — dipakai node Trigger, Download, Move.
+  - Telegram API — token `8976096816:AAE8...` — node Approval & Notify Rejected.
+  - **Query Auth** (httpQueryAuth) — Name `access_token`, Value token `IGAA...` — node IG Create Container & IG Publish.
+- [ ] **Test end-to-end** (taruh 1 JPG di folder Ready → Execute → Approve → cek IG & file pindah ke Posted).
+- [ ] **Aktifkan** workflow (toggle Active) setelah test lolos.
+- [ ] **Regenerate token IG** yang baru sebelum permanen, simpan hanya di credential n8n (token lama sempat tampil saat setup).
 
 ---
 
